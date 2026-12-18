@@ -1,0 +1,73 @@
+Module,Group,Method_A,Method_B,TopN,Jaccard
+MetaRank,RankProd,RP,RP.advance,50,1
+MetaRank,RankProd,RP,RP.advance,100,1
+MetaRank,RankProd,RP,RP.advance,200,1
+MetaRank,RP vs RRA,RP,RRA,50,587
+MetaRank,RP vs RRA,RP,RRA,100,709
+MetaRank,RP vs RRA,RP,RRA,200,646
+MetaRank,RP vs RRA,RP,min,50,429
+MetaRank,RP vs RRA,RP,min,100,418
+MetaRank,RP vs RRA,RP,min,200,455
+MetaRank,RP vs RRA,RP,median,50,449
+MetaRank,RP vs RRA,RP,median,100,481
+MetaRank,RP vs RRA,RP,median,200,476
+MetaRank,RP vs RRA,RP,mean,50,724
+MetaRank,RP vs RRA,RP,mean,100,754
+MetaRank,RP vs RRA,RP,mean,200,754
+MetaRank,RP vs RRA,RP,geom.mean,50,587
+MetaRank,RP vs RRA,RP,geom.mean,100,481
+MetaRank,RP vs RRA,RP,geom.mean,200,504
+MetaRank,RP vs RRA,RP,stuart,50,923
+MetaRank,RP vs RRA,RP,stuart,100,905
+MetaRank,RP vs RRA,RP,stuart,200,869
+MetaRank,RRA internal,RRA,min,50,299
+MetaRank,RRA internal,RRA,min,100,351
+MetaRank,RRA internal,RRA,min,200,384
+MetaRank,RRA internal,RRA,median,50,333
+MetaRank,RRA internal,RRA,median,100,449
+MetaRank,RRA internal,RRA,median,200,493
+MetaRank,RRA internal,RRA,mean,50,754
+MetaRank,RRA internal,RRA,mean,100,0.77
+MetaRank,RRA internal,RRA,mean,200,702
+MetaRank,RRA internal,RRA,geom.mean,50,449
+MetaRank,RRA internal,RRA,geom.mean,100,481
+MetaRank,RRA internal,RRA,geom.mean,200,544
+MetaRank,RRA internal,RRA,stuart,50,613
+MetaRank,RRA internal,RRA,stuart,100,0.77
+MetaRank,RRA internal,RRA,stuart,200,702
+MetaRank,RRA internal,min,median,50,351
+MetaRank,RRA internal,min,median,100,418
+MetaRank,RRA internal,min,median,200,476
+MetaRank,RRA internal,min,mean,50,316
+MetaRank,RRA internal,min,mean,100,342
+MetaRank,RRA internal,min,mean,200,347
+MetaRank,RRA internal,min,geom.mean,50,471
+MetaRank,RRA internal,min,geom.mean,100,481
+MetaRank,RRA internal,min,geom.mean,200,562
+MetaRank,RRA internal,min,stuart,50,408
+MetaRank,RRA internal,min,stuart,100,399
+MetaRank,RRA internal,min,stuart,200,444
+MetaRank,RRA internal,median,mean,50,389
+MetaRank,RRA internal,median,mean,100,399
+MetaRank,RRA internal,median,mean,200,404
+MetaRank,RRA internal,median,geom.mean,50,724
+MetaRank,RRA internal,median,geom.mean,100,724
+MetaRank,RRA internal,median,geom.mean,200,818
+MetaRank,RRA internal,median,stuart,50,429
+MetaRank,RRA internal,median,stuart,100,471
+MetaRank,RRA internal,median,stuart,200,487
+MetaRank,RRA internal,mean,geom.mean,50,515
+MetaRank,RRA internal,mean,geom.mean,100,0.46
+MetaRank,RRA internal,mean,geom.mean,200,434
+MetaRank,RRA internal,mean,stuart,50,786
+MetaRank,RRA internal,mean,stuart,100,818
+MetaRank,RRA internal,mean,stuart,200,802
+MetaRank,RRA internal,geom.mean,stuart,50,587
+MetaRank,RRA internal,geom.mean,stuart,100,504
+MetaRank,RRA internal,geom.mean,stuart,200,533
+MetaEnrich,p-value combination,Fisher,Stouffer,NA,828
+MetaEnrich,p-value combination,Fisher,Tippett,NA,562
+MetaEnrich,p-value combination,Fisher,Wilkinson,NA,562
+MetaEnrich,p-value combination,Stouffer,Tippett,NA,473
+MetaEnrich,p-value combination,Stouffer,Wilkinson,NA,473
+MetaEnrich,p-value combination,Tippett,Wilkinson,NA,1
