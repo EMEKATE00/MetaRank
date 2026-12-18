@@ -1,0 +1,166 @@
+/* Layout rules shared with the MetaOmixTools suite (copied from the suite's app.R). */
+:root {
+  --primary-color: #34495e;
+  --primary-hover: #4a657a; 
+  --footer-bg: #2c3e50; 
+  --footer-text: #ecf0f1; 
+  --bg-white: #ffffff;
+  --bg-light: #f8f9fa;
+  --text-dark: #333;
+  --text-light: #777;
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+  --shadow-md: 0 6px 20px rgba(0,0,0,0.1);
+  --icon-size: 100px;
+}
+
+html, body {
+  font-family: 'Lato', sans-serif;
+  font-size: 16px;
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.shiny-html-output { 
+   /* This targets the main div(style='display: flex...') */
+   flex-grow: 1;
+   display: flex; /* Make sure it's a flex container */
+   flex-direction: column;
+}
+
+.footer-section {
+  padding: 1.5rem 1rem; 
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  width: 100%; 
+  box-sizing: border-box; 
+  margin-top: 0px; 
+  display: flex; 
+  justify-content: center;
+}
+.footer-content {
+  width: 100%;
+  max-width: 1140px; 
+  display: flex;
+  flex-wrap: wrap; 
+  justify-content: space-between; 
+  align-items: center;
+  gap: 1rem;
+}
+.footer-left {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.5;
+  text-align: left;
+  flex-basis: 60%; 
+  flex-grow: 1;
+}
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: 300;
+  flex-basis: 35%; 
+  flex-grow: 1;
+  justify-content: flex-end; 
+}
+.footer-right .logo-container {
+   background-color: var(--bg-white); 
+   padding: 5px 8px; 
+   border-radius: 4px; 
+   display: inline-flex; 
+   /* align-items: center; */
+}
+.footer-right img {
+  height: 35px; 
+  display: block; 
+}
+
+.navbar-toggler-icon {
+  filter: invert(1) brightness(2);
+}
+.navbar-toggler {
+   border-color: rgba(255,255,255,0.2) !important;
+}
+
+.navbar-page {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; 
+}
+
+.navbar-page .tab-content {
+  flex-grow: 1;
+  min-height: 0; 
+}
+
+.navbar-page .tab-content > .tab-pane {
+  height: auto;
+  min-height: initial;
+}
+
+.navbar-page .tab-content > .tab-pane:has(.mot-fill-panel) {
+  min-height: 0;
+  padding: 1rem 0; 
+}
+
+.mot-fill-panel {
+  height: calc(100vh - 80px); 
+  margin: 0 auto;  
+  width: 98%;     
+  border-radius: 8px;        
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; 
+}
+
+.mot-fill-panel > * {
+  flex-grow: 1;
+  min-height: 0;
+  overflow-y: hidden; 
+}
+
+@media (max-width: 992px) {
+  
+  html, body {
+    height: auto !important;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+  }
+
+  .mot-fill-panel {
+    height: auto !important;
+    max-height: none !important;
+    display: block !important;
+    overflow: visible !important;
+    margin-bottom: 2rem;
+  }
+
+  .mot-fill-panel > * {
+    height: auto !important;
+    overflow-y: visible !important;
+  }
+
+  .bslib-page-sidebar {
+     height: auto !important;
+     min-height: 100vh !important; 
+  }
+  
+  .bslib-page-sidebar > .main {
+     overflow: visible !important;
+     height: auto !important;
+  }
+  
+  .bslib-sidebar-layout > .sidebar-toggle {
+     z-index: 1000; /* Por encima de otros elementos */
+  }}
