@@ -44,7 +44,7 @@ git clone https://github.com/EMEKATE00/MetaRank.git
 
 or click **Code → Download ZIP** on GitHub and unzip it anywhere.
 
-**3. Install the R packages** (only missing ones are installed; the first time can take a while because of the Bioconductor annotation packages)
+**3. Install the R packages** listed in [`dependencies.csv`](dependencies.csv) (see [Dependencies](#dependencies); only missing ones are installed, and the first time can take a while)
 
 ```bash
 cd MetaRank
@@ -60,6 +60,73 @@ Rscript -e "shiny::runApp('.', launch.browser = TRUE)"
 Or, in RStudio, open `app.R` and click **Run App**. From any other R session you can also run `shiny::runApp("path/to/MetaRank")`: Shiny switches to the app folder, so all relative paths (annotation tables, example data, help pages) resolve correctly.
 
 Turn on **Use example data?** and press **Run** to try it with the bundled lung cancer gene lists (GSE10072, GSE19188, GSE63459, GSE75037).
+
+## Dependencies
+
+All R packages are listed in [`dependencies.csv`](dependencies.csv): package, source (CRAN or Bioconductor), whether it is required, the version the app was tested with, and what it is used for. [`install_dependencies.R`](install_dependencies.R) reads that file, so the list and the installer always match.
+
+```bash
+Rscript install_dependencies.R --check   # show what is installed and what is missing
+Rscript install_dependencies.R           # install the missing required packages
+Rscript install_dependencies.R --all     # also install the optional packages
+```
+
+Only missing packages are installed; packages you already have are not updated. Their own dependencies are installed automatically.
+
+**Required (30 packages)**
+
+| Package | Source | Tested version | Used for |
+|---|---|---|---|
+| `shiny` | CRAN | 1.14.0 | Web application framework |
+| `bslib` | CRAN | 0.11.0 | Page layout and theme (navbar, cards, sidebars) |
+| `shinyjs` | CRAN | 2.1.1 | Show, hide and reset interface elements |
+| `shinyWidgets` | CRAN | 0.9.1 | Extra input controls (switches and pickers) |
+| `shinycssloaders` | CRAN | 1.1.0 | Loading spinners while results are computed |
+| `shinyBS` | CRAN | 0.65.0 | Tooltips and pop-ups |
+| `DT` | CRAN | 0.34.0 | Interactive results tables |
+| `plotly` | CRAN | 4.12.0 | Interactive plots |
+| `ggplot2` | CRAN | 4.0.3 | Plots |
+| `dplyr` | CRAN | 1.2.1 | Data manipulation |
+| `data.table` | CRAN | 1.18.4 | Fast reading of the annotation tables |
+| `jsonlite` | CRAN | 2.0.0 | Export and import of analysis parameters (JSON) |
+| `digest` | CRAN | 0.6.39 | SHA-256 hashes of input files for reproducibility |
+| `base64enc` | CRAN | 0.1.6 | Embeds images in the self-contained HTML report |
+| `htmltools` | CRAN | 0.5.9 | HTML building for the interface and reports |
+| `htmlwidgets` | CRAN | 1.6.4 | Saves interactive plots as HTML files |
+| `markdown` | CRAN | 2.0 | Renders Markdown text inside the app |
+| `processx` | CRAN | 3.9.0 | Loaded by the modules (background processes) |
+| `R.utils` | CRAN | 2.13.0 | General file and path utilities |
+| `zip` | CRAN | 3.0.0 | Builds the example-data ZIP downloads (no external zip program needed) |
+| `clusterProfiler` | Bioconductor | 4.20.0 | Over-representation analysis (ORA) |
+| `RankProd` | Bioconductor | 3.38.0 | Rank Product meta-analysis (weighted lists) |
+| `RobustRankAggreg` | CRAN | 1.2.1 | Robust Rank Aggregation (unweighted lists) |
+| `UpSetR` | CRAN | 1.4.1 | UpSet plots of gene overlap between lists |
+| `RColorBrewer` | CRAN | 1.1.3 | Colour palettes for plots |
+| `viridis` | CRAN | 0.6.5 | Colour palettes for plots |
+| `magick` | CRAN | 2.9.1 | Image handling when exporting plots (Linux: needs ImageMagick) |
+| `msigdbr` | CRAN | 26.1.0 | Loaded by the MetaRank helper functions (MSigDB gene sets) |
+| `org.Hs.eg.db` | Bioconductor | 3.23.1 | Human gene annotation |
+| `org.Mm.eg.db` | Bioconductor | 3.23.0 | Mouse gene annotation |
+
+<details>
+<summary><b>Optional (10 packages)</b>: only needed to rebuild the annotation tables or run the benchmark script</summary>
+
+| Package | Source | Tested version | Used for |
+|---|---|---|---|
+| `ReactomePA` | Bioconductor | 1.56.0 | rebuild annotation tables (database_annotations/get_annotations.R) |
+| `reactome.db` | Bioconductor | 1.96.0 | rebuild annotation tables |
+| `org.Rn.eg.db` | Bioconductor | 3.23.0 | rebuild annotation tables (database_annotations/get_annotations.R) |
+| `GO.db` | Bioconductor | 3.23.1 | rebuild annotation tables |
+| `AnnotationDbi` | Bioconductor | 1.74.0 | rebuild annotation tables |
+| `KEGGREST` | Bioconductor | 1.52.2 | rebuild annotation tables |
+| `biomaRt` | Bioconductor | - | rebuild annotation tables |
+| `patchwork` | CRAN | 1.3.2 | figures of the concordance benchmark script |
+| `scales` | CRAN | 1.4.0 | figures of the concordance benchmark script |
+| `metap` | CRAN | 1.14 | concordance benchmark script |
+
+</details>
+
+Tested with R 4.6.2 and Bioconductor 3.23. A fresh installation with Bioconductor 3.24 was also verified for MetaRank. `ReactomePA` and `reactome.db` are not needed to run the app (Reactome enrichment uses the bundled tables in `database_annotations/`).
 
 ## Repository structure
 
