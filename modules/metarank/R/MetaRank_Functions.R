@@ -14,8 +14,8 @@ library(org.Hs.eg.db)
 library(org.Mm.eg.db)
 library(msigdbr)
 library(UpSetR)
-library(ReactomePA)
-library(reactome.db)
+# ReactomePA and reactome.db are not loaded: Reactome enrichment uses the
+# bundled tables in database_annotations/ (see R/ORA.R).
 library(RobustRankAggreg)
 library(viridis)
 library(RColorBrewer)
