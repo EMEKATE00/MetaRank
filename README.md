@@ -28,27 +28,36 @@ MetaRank is one of the two tools of the **[MetaOmixTools](https://github.com/EME
 
 ## Running locally
 
-Requirements: **R ≥ 4.6** and **Bioconductor 3.23** (versions used for the published instance; see `get_versions.R`).
+Works on Windows, macOS and Linux, from any folder you download it to.
 
-```r
-install.packages(c(
-  "shiny", "bslib", "shinyjs", "shinyWidgets", "shinycssloaders", "shinyBS",
-  "DT", "plotly", "ggplot2", "UpSetR", "RColorBrewer", "viridis",
-  "dplyr", "tidyr", "data.table", "jsonlite", "digest", "base64enc",
-  "markdown", "magick", "processx", "R.utils", "zip",
-  "RobustRankAggreg", "metap", "msigdbr", "BiocManager"
-))
-BiocManager::install(c(
-  "RankProd", "clusterProfiler", "ReactomePA", "reactome.db",
-  "org.Hs.eg.db", "org.Mm.eg.db", "org.Rn.eg.db"
-))
+**1. Requirements**
+
+- [R](https://cran.r-project.org/) ≥ 4.6 (the published instance uses R 4.6 / Bioconductor 3.23)
+- Optional: [RStudio](https://posit.co/download/rstudio-desktop/)
+- Linux only: ImageMagick for the `magick` package, e.g. `sudo apt install libmagick++-dev`
+
+**2. Download the repository**
+
+```bash
+git clone https://github.com/EMEKATE00/MetaRank.git
 ```
 
-From the repository root (the app uses paths relative to it):
+or click **Code → Download ZIP** on GitHub and unzip it anywhere.
 
-```r
-shiny::runApp(".")
+**3. Install the R packages** (only missing ones are installed; the first time can take a while because of the Bioconductor annotation packages)
+
+```bash
+cd MetaRank
+Rscript install_dependencies.R
 ```
+
+**4. Start the app**
+
+```bash
+Rscript -e "shiny::runApp('.', launch.browser = TRUE)"
+```
+
+Or, in RStudio, open `app.R` and click **Run App**. From any other R session you can also run `shiny::runApp("path/to/MetaRank")`: Shiny switches to the app folder, so all relative paths (annotation tables, example data, help pages) resolve correctly.
 
 Turn on **Use example data?** and press **Run** to try it with the bundled lung cancer gene lists (GSE10072, GSE19188, GSE63459, GSE75037).
 
@@ -56,6 +65,7 @@ Turn on **Use example data?** and press **Run** to try it with the bundled lung 
 
 ```text
 app.R                          # Standalone entry point (navbar, user guide, FAQ, contact)
+install_dependencies.R         # Installs the missing R packages
 modules/
 ├── shared/                    # Download menus, JSON parameters, HTML reports (shared with the suite)
 └── metarank/
