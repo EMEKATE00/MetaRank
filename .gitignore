@@ -1,0 +1,35 @@
+# --- R session files ---
+.Rhistory
+.Rapp.history
+.RData
+.RDataTmp
+.Ruserdata
+*.Rproj.user/
+.Rproj.user/
+
+# --- Shiny / deployment ---
+rsconnect/
+app_cache/
+logs/
+*.log
+
+# --- Quarto render intermediates ---
+/.quarto/
+*_cache/
+
+# --- Large or scratch test files (upload-limit tests) ---
+*_29mb.txt
+*_35mb.txt
+prueba.R
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Secrets (never commit) ---
+.Renviron
+.env
+*.pem
+*.key

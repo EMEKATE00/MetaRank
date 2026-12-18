@@ -1,0 +1,12 @@
+# Line endings are kept exactly as in the original files (no normalisation).
+
+# Help pages are rendered from the .qmd sources by Quarto: don't count them as code
+www/*.html linguist-generated
+www/images/*.html linguist-generated
+modules/*/www/images/*.html linguist-generated
+
+# Third-party JS/CSS bundled by Quarto/htmlwidgets
+www/*_files/** linguist-vendored
+
+# Count Quarto sources as documentation
+*.qmd linguist-documentation
