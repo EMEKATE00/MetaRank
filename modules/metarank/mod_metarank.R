@@ -2170,22 +2170,15 @@ NBDY\tCytoplasm</pre>')
     output$downloadExampleRank <- downloadHandler(
       filename = function() { "MetaRank_example_Rankprodpack.zip" },
       content = function(zipfile) {
-        tmp <- tempdir()
-        files_cp <- file.path(tmp, basename(example_files))
-        file.copy(example_files, files_cp, overwrite = TRUE)
-        owd <- setwd(tmp); on.exit(setwd(owd), add=TRUE)
-        utils::zip(zipfile, basename(files_cp), extras = "-j")},
+        # zip::zipr is pure R: no external 'zip' program needed (works on Windows)
+        zip::zipr(zipfile, files = example_files)},
       contentType = "application/zip")
     
     # ROBUSTRANKAGGREGPACK EXAMPLE ZIP
     output$downloadExampleRRA <- downloadHandler(
       filename = function() { "MetaRank_example_RRApack.zip" },
       content = function(zipfile) {
-        tmp <- tempdir()
-        files_cp <- file.path(tmp, basename(example_files_rra))
-        file.copy(example_files_rra, files_cp, overwrite = TRUE)
-        owd <- setwd(tmp); on.exit(setwd(owd), add=TRUE)
-        utils::zip(zipfile, basename(files_cp), extras = "-j")},
+        zip::zipr(zipfile, files = example_files_rra)},
       contentType = "application/zip")
     
     prev_input_method <- reactiveVal("files")
@@ -2216,10 +2209,10 @@ NBDY\tCytoplasm</pre>')
       filename = function() {
         "protein_location_example.txt"},
       content = function(file) {
-        src_path <- "./example_data/protein_location.txt"
+        src_path <- "./modules/metarank/example_data/protein_location.txt"
         if (!file.exists(src_path)) {
-          stop("Error: El archivo de ejemplo no se encontró en la ruta especificada: ", src_path)}
-        
+          stop("Example annotation file not found: ", src_path)}
+
         file.copy(src_path, file)})
     
     
